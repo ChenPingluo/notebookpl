@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, #root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pane.editor {
+  border-right: 1px solid #e5e7eb;
+  background: #fff;
+  padding: 0;
+}
+
+.pane.preview {
+  background: #f5f7fb;
+  padding: 16px;
+  overflow: auto;
+}
+
+/* Ensure editor child fills the pane */
+.pane.editor > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cm-editor {
+  height: 100%;
+}
+
+.cm-editor .cm-scroller {
+  overflow: auto;
+}
+
+.preview-pane {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.preview-paper {
+  background: #fff;
+  width: 100%;
+  max-width: 840px; /* ~A4 width at 96dpi */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  min-height: 400px;
+}
+
+.preview-svg {
+  width: 100%;
+  max-width: 100%;
+}
+
+.preview-svg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.preview-empty {
+  color: #6b7280;
+  text-align: center;
+  padding: 48px 0;
+  font-size: 14px;
+}
